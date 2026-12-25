@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>С Новым годом!</title>
+  <div>
+    <img class="nosok" src="images-Photoroom (2).png" alt="">
+  </div>
+  <meta name="claude:search"
+    content="Новогодняя открытка в стиле вязаного свитера: таймер до Нового года, три мини-игры (подарки, пары, снежки), украшение ёлки, пожелания и музыка.">
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="lights" id="lights"></div>
+  <svg id="sleigh" viewBox="0 0 320 90" aria-hidden="true">
+    <defs>
+      <g id="deer">
+        <g stroke="#5a3418" stroke-width="5" stroke-linecap="round">
+          <path class="leg" d="M12 52L8 76" />
+          <path class="leg b" d="M20 52V76" />
+          <path class="leg" d="M40 52V76" />
+          <path class="leg b" d="M47 52L51 76" />
+        </g>
+        <ellipse cx="29" cy="49" rx="25" ry="12" fill="#a9682f" />
+        <path d="M46 46L56 28" stroke="#a9682f" stroke-width="10" />
+        <ellipse cx="60" cy="27" rx="12" ry="8" fill="#a9682f" />
+        <circle cx="72" cy="28" r="4" fill="#ff3b3b" />
+        <circle cx="62" cy="24" r="2" />
+        <path d="M56 20L48 4M52 12L42 10M60 19L64 3M62 11L70 7" stroke="#f6ecd9" stroke-width="3" fill="none" />
+      </g>
+    </defs>
+    <path d="M95 52Q180 30 275 33" stroke="#f0b94b" stroke-width="2" fill="none" />
+    <circle cx="28" cy="35" r="17" fill="#8a5a2b" />
+    <path d="M45 55Q45 25 68 25T90 55Z" fill="#d92b3f" />
+    <circle cx="68" cy="28" r="11" fill="#ffd2b0" />
+    <path d="M58 30Q68 54 80 30Q69 36 58 30Z" fill="#fff" />
+    <path d="M56 23Q62 0 84 16L78 24Z" fill="#d92b3f" />
+    <circle cx="85" cy="17" r="5" fill="#fff" />
+    <path d="M56 23L80 23" stroke="#fff" stroke-width="5" />
+    <circle cx="72" cy="26" r="1.8" />
+    <path d="M8 45Q15 72 45 70H90Q112 68 108 45Q100 58 85 52H40Q20 55 8 45Z" fill="#14503c" stroke="#f0b94b"
+      stroke-width="3" />
+    <path d="M15 83H100Q118 82 115 68M35 70V83M80 70V83" stroke="#f0b94b" stroke-width="4" fill="none" />
+    <use href="#deer" x="135" y="5" />
+    <use href="#deer" x="232" y="5" />
+  </svg>
+  <div id="bg"></div>
+  <button id="peek" onclick="document.body.classList.toggle('peek')">🖼 Фон</button>
+  <main>
+    <h1 id="hello">С Новым 2027 годом!</h1>
+
+    <div id="timer"></div>
+    <p><button id="lamp">💡 Гирлянда</button></p>
+
+    <p class="menu"><button data-open="dmusic">🎧 Музыка</button><button data-open="dgames">🎮 Мини-игры</button></p>
+
+    <dialog id="dmusic"><button class="x">✖ Закрыть</button>
+      <h2>Зимняя волна 🎧</h2>
+      <div id="list"></div>
+      <p id="track">Выбери трек</p>
+      <progress id="bar" value="0" max="1" style="width:100%"></progress>
+      <p><button id="prev" aria-label="Назад">⏮</button><button id="play"
+          aria-label="Играть или пауза">▶️</button><button id="next" aria-label="Вперёд">⏭</button></p>
+      <p><label>Громкость <input type="range" id="vol" min="0" max="1" step="0.05" value="0.5"></label></p>
+      <p><label>Своя песня: <input type="file" id="file" accept="audio/*"></label></p>
+    </dialog>
+
+    <dialog id="dgames"><button class="x">✖ Закрыть</button>
+      <h2>Игротека Деда Мороза</h2>
+      <div id="tabs"><button data-g="catch">🎁 Подарки</button><button data-g="pairs">🃏 Пары</button><button
+          data-g="snow">⛄ Снежки</button><button data-g="run">🏃 Прыжки</button><button data-g="ttt">❄️
+          Крестики</button></div>
+      <p id="info">Выбери игру.</p>
+      <div id="area"></div>
+      <button id="again">Заново</button>
+    </dialog>
+
+    <section>
+      <h2>Наряди ёлку</h2>
+      <div id="picks"></div>
+      <div id="tree">
+        <svg width="260" height="310" viewBox="0 0 280 330" aria-label="Ёлка">
+          <rect x="122" y="280" width="36" height="40" fill="#6b4226" />
+          <path d="M140 30L205 120H175L235 200H200L265 290H15L80 200H45L105 120H75Z" fill="#2a8a5c" stroke="#f6ecd9"
+            stroke-width="3" stroke-dasharray="8 6" /><text x="140" y="45" font-size="44" text-anchor="middle">⭐</text>
+        </svg>
+      </div>
+      <button id="clear">Снять игрушки</button>
+    </section>
+
+    <section>
+      <h2>Открытка другу</h2>
+      <input id="name" maxlength="30" placeholder="Имя друга" aria-label="Имя друга">
+      <p><button id="wish">🔮 Получить пожелание</button></p>
+      <div id="card">Впиши имя и узнай, что принесёт 2027 год.</div>
+    </section>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id), rnd = a => a[Math.random() * a.length | 0];
+    const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e };
+    $('lights').innerHTML = '<i></i>'.repeat(16);
+
+    function tick() {
+      const n = new Date();
+      if (!n.getMonth() && n.getDate() == 1) { $('hello').textContent = 'С Новым ' + n.getFullYear() + ' годом!'; $('timer').textContent = '🎆 Ура, праздник наступил!'; return }
+      const y = n.getFullYear() + 1, s = (new Date(y, 0, 1) - n) / 1000 | 0;
+      $('hello').textContent = 'С Новым ' + y + ' годом!';
+      $('timer').innerHTML = [[s / 86400 | 0, 'дней'], [s / 3600 % 24 | 0, 'часов'], [s / 60 % 60 | 0, 'минут'], [s % 60, 'секунд']].map(a => `<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+    }
+    tick(); setInterval(tick, 1000);
+
+    const c = $('snow'), x = c.getContext('2d');
+    const flakes = Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random(), r: 2 + Math.random() * 3 }));
+    function size() { c.width = innerWidth; c.height = innerHeight } size(); addEventListener('resize', size);
+    (function fall() {
+      x.clearRect(0, 0, c.width, c.height); x.fillStyle = '#ffffffbb';
+      for (const f of flakes) { f.y = (f.y + f.r / 2600) % 1; x.fillRect(f.x * c.width + Math.sin(f.y * 20) * 12, f.y * c.height, f.r, f.r) }
+      requestAnimationFrame(fall)
+    })();
+
+    // Мини-игры
+    const area = $('area'), info = $('info'); let game = 'catch', timers = [];
+    const every = (fn, ms) => timers.push(setInterval(fn, ms));
+    function reset() { timers.forEach(clearInterval); timers = []; area.innerHTML = ''; area.onpointermove = area.onpointerdown = null }
+    function countdown(sec, show, done) { let left = sec; every(() => { left--; show(left); if (left <= 0) { reset(); done() } }, 1000) }
+
+    const games = {
+      catch() {
+        let bx = .5, score = 0, drops = [], left = 30; const bag = el('div', '', '🧺'); bag.id = 'bag'; area.append(bag);
+        const show = () => info.textContent = `Лови подарки, избегай угля 🪨. Очки: ${score}, секунд: ${left}`; show();
+        area.onpointermove = area.onpointerdown = e => { const r = area.getBoundingClientRect(); bx = Math.min(.92, Math.max(.08, (e.clientX - r.left) / r.width)); bag.style.left = bx * 100 + '%' };
+        every(() => { const t = rnd(['🎁', '🎁', '🍬', '🪨']), d = { t, x: .08 + Math.random() * .84, y: -40, e: el('span', 'drop', t) }; d.e.style.left = d.x * 100 + '%'; d.e.style.top = '-40px'; area.append(d.e); drops.push(d) }, 600);
+        every(() => {
+          drops = drops.filter(d => {
+            d.y += 5; d.e.style.top = d.y + 'px';
+            const hit = d.y > 320 && d.y < 370 && Math.abs(d.x - bx) < .12;
+            if (hit) { score = Math.max(0, score + (d.t == '🪨' ? -2 : 1)); show() }
+            if (hit || d.y > 400) { d.e.remove(); return false } return true
+          })
+        }, 30);
+        countdown(30, s => { left = s; show() }, () => info.textContent = 'Время вышло! Очки: ' + score);
+      },
+      pairs() {
+        const g = el('div', 'grid', ''); g.style.gridTemplate = 'repeat(4,1fr)/repeat(4,1fr)'; area.append(g);
+        const icons = ['🎄', '🎅', '⛄', '🎁', '🦌', '🔔', '🍊', '❄️']; let open = [], found = 0, moves = 0, lock = false;
+        info.textContent = 'Найди все 8 пар.';
+        [...icons, ...icons].map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).forEach(([, v]) => {
+          const b = el('button', '', '❔'); g.append(b);
+          b.onclick = () => {
+            if (lock || b.textContent != '❔') return; b.textContent = v; open.push(b);
+            if (open.length < 2) return; moves++; const [a, z] = open; open = [];
+            if (a.textContent == z.textContent) { a.className = z.className = 'on'; found++; info.textContent = found == 8 ? `Победа за ${moves} ходов!` : `Пар найдено: ${found} из 8` }
+            else { lock = true; setTimeout(() => { a.textContent = z.textContent = '❔'; lock = false }, 700) }
+          };
+        });
+      },
+      snow() {
+        const g = el('div', 'grid', ''); g.style.gridTemplate = 'repeat(3,1fr)/repeat(3,1fr)'; area.append(g);
+        let score = 0, left = 20, now;
+        const show = () => info.textContent = `Попади в снеговика. Очки: ${score}, секунд: ${left}`; show();
+        const holes = Array.from({ length: 9 }, () => {
+          const b = el('button', '', ''); b.setAttribute('aria-label', 'сугроб'); g.append(b);
+          b.onpointerdown = () => { if (b.textContent == '⛄') { score++; b.textContent = '💥'; show() } }; return b
+        });
+        const pop = () => { holes.forEach(h => h.textContent = ''); let n; do n = rnd(holes); while (n == now); now = n; n.textContent = '⛄' };
+        pop(); every(pop, 750);
+        countdown(20, s => { left = s; show() }, () => info.textContent = 'Метель стихла! Попаданий: ' + score);
+      },
+      run() {
+        const santa = el('div', 'drop', '🎅'), tree = el('div', 'drop', '⛄'); area.append(santa, tree);
+        santa.style.left = '18%'; let h = 0, v = 0, t = 110, score = 0;
+        info.textContent = 'Нажимай на поле, чтобы перепрыгивать снеговиков.';
+        area.onpointerdown = () => { if (!h) v = 13 };
+        every(() => {
+          h = Math.max(0, h + v); v = h ? v - .8 : 0; t -= 1.2 + Math.min(score, 15) * .08;
+          if (t < -8) { t = 110; score++; info.textContent = 'Очки: ' + score }
+          santa.style.top = 330 - h + 'px'; tree.style.top = '330px'; tree.style.left = t + '%';
+          if (Math.abs(t - 18) < 8 && h < 30) { reset(); info.textContent = 'Бум! Перепрыгнуто снеговиков: ' + score }
+        }, 30);
+      },
+      ttt() {
+        const g = el('div', 'grid', ''); g.style.gridTemplate = 'repeat(3,1fr)/repeat(3,1fr)'; area.append(g);
+        let over = false; info.textContent = 'Ты играешь за ❄️, компьютер за 🎄.';
+        const b = Array.from({ length: 9 }, () => { const c = el('button', '', ''); c.setAttribute('aria-label', 'клетка'); g.append(c); return c });
+        const lines = ['012', '345', '678', '036', '147', '258', '048', '246'].map(l => [...l].map(i => b[i]));
+        const win = m => lines.some(l => l.every(c => c.textContent == m));
+        const spot = m => { for (const l of lines) { const e = l.filter(c => !c.textContent); if (e.length == 1 && l.filter(c => c.textContent == m).length == 2) return e[0] } };
+        const end = t => { over = true; info.textContent = t };
+        b.forEach(c => c.onclick = () => {
+          if (over || c.textContent) return; c.textContent = '❄️';
+          if (win('❄️')) return end('Ты победил!');
+          const free = b.filter(z => !z.textContent); if (!free.length) return end('Ничья!');
+          (spot('🎄') || spot('❄️') || rnd(free)).textContent = '🎄';
+          if (win('🎄')) end('Победила ёлка. Нажми «Заново».'); else if (free.length == 1) end('Ничья!');
+        });
+      }
+    };
+    function start(name) { game = name; reset(); document.querySelectorAll('[data-g]').forEach(b => b.className = b.dataset.g == name ? 'on' : ''); games[name]() }
+    document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => start(b.dataset.g));
+    $('again').onclick = () => start(game);
+    area.innerHTML = '<p style="font-size:80px;margin-top:90px">🎅</p>';
+
+    let toy = '🔴';
+    ['🔴', '🔵', '🎀', '🍊', '❄️', '🔔'].forEach(t => {
+      const b = el('button', t == toy ? 'on' : '', t);
+      b.onclick = () => { toy = t;[...$('picks').children].forEach(z => z.className = ''); b.className = 'on' }; $('picks').append(b)
+    });
+    $('tree').onclick = e => { const r = $('tree').getBoundingClientRect(), d = el('span', 'toy', toy); d.style.left = e.clientX - r.left + 'px'; d.style.top = e.clientY - r.top + 'px'; $('tree').append(d) };
+    $('clear').onclick = () => document.querySelectorAll('.toy').forEach(t => t.remove());
+
+    $('lamp').onclick = () => $('lights').classList.toggle('off');
+    // Плеер: ноты с длительностями, свои файлы через Audio
+    const freq = { c: 262, d: 294, e: 330, f: 349, g: 392, a: 440, z: 466, b: 494, C: 523, D: 587, E: 659, F: 698 };
+    const tracks = [
+      ['Jingle Bells', 'e e e2 e e e2 e g c d e4 f f f f f e e e e d d e d2 g2'],
+      ['В лесу родилась ёлочка', 'c a a g a f c c c a a z g C2 C d d z z a g f g a a g a f2'],
+      ['We Wish You a Merry Christmas', 'g C C.5 D.5 C.5 b.5 a a a D D.5 E.5 D.5 C.5 b g g E E.5 F.5 E.5 D.5 C a g.5 g.5 a D b C2'],
+      ['Тихая ночь', 'g1.5 a.5 g e3 g1.5 a.5 g e3 D2 D b3 C2 C g3']];
+    let ac, timer, cur = 0, pos = 0, on = false; const audio = new Audio();
+    function stop() { on = false; clearTimeout(timer); audio.pause(); $('play').textContent = '▶️' }
+    function note() {
+      const n = tracks[cur][1].split(' '); if (pos >= n.length) { go(cur + 1); return }
+      const len = +n[pos].slice(1) || 1, o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+      o.type = 'triangle'; o.frequency.value = freq[n[pos][0]];
+      g.gain.setValueAtTime(.3 * $('vol').value + .001, t); g.gain.exponentialRampToValueAtTime(.001, t + len * .36);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len * .36);
+      $('bar').value = ++pos / n.length; timer = setTimeout(note, len * 360);
+    }
+    function resume() {
+      stop(); on = true; $('play').textContent = '⏸'; $('track').textContent = 'Играет: ' + tracks[cur][0];
+      [...$('list').children].forEach((b, i) => b.className = i == cur ? 'on' : '');
+      if (tracks[cur][2]) { audio.play() } else { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); note() }
+    }
+    function go(i) { stop(); cur = (i + tracks.length) % tracks.length; pos = 0; $('bar').value = 0; if (tracks[cur][2]) audio.src = tracks[cur][2]; resume() }
+    function addTrack(i) { const b = el('button', '', '🎵 ' + tracks[i][0]); b.onclick = () => go(i); $('list').append(b) }
+    tracks.forEach((t, i) => addTrack(i));
+    $('play').onclick = () => on ? stop() : resume();
+    $('prev').onclick = () => go(cur - 1); $('next').onclick = () => go(cur + 1);
+    $('vol').oninput = () => audio.volume = $('vol').value; audio.volume = .5;
+    audio.ontimeupdate = () => $('bar').value = audio.currentTime / audio.duration || 0;
+    audio.onended = () => go(cur + 1);
+    $('file').onchange = e => { const f = e.target.files[0]; if (!f) return; tracks.push([f.name, '', URL.createObjectURL(f)]); addTrack(tracks.length - 1); go(tracks.length - 1) };
+
+    const wishes = ['пусть все дела получаются на отлично', 'желаю крепкого здоровья и тёплых вечеров с близкими', 'пусть сбудется то, что загадаешь под куранты', 'желаю путешествий и новых друзей', 'пусть удача ходит за тобой по пятам', 'желаю поводов смеяться каждый день'];
+    $('wish').onclick = () => { $('card').textContent = ($('name').value.trim() || 'Друг') + ', ' + rnd(wishes) + '! 🎄' };
+
+    // Окна
+    document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => $(b.dataset.open).showModal());
+    document.querySelectorAll('.x').forEach(b => b.onclick = () => b.parentElement.close());
+    $('dgames').onclose = () => { reset(); info.textContent = 'Выбери игру.' };
+
+    // Боковые анимации
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      ['left', 'right'].forEach(side => {
+        const ball = el('div', 'hang', side == 'left' ? '🔔' : '🎄'); ball.style[side] = '2vw'; document.body.append(ball);
+        ball.animate([{ transform: 'rotate(22deg)' }, { transform: 'rotate(-22deg)' }], { duration: 1400, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+      });
+      let left = false;
+      setInterval(() => {
+        if (document.hidden) return; left = !left;
+        const e = el('span', 'float', rnd(['🎁', '❄️', '⭐', '🍊', '🎈', '🍭'])); e.style[left ? 'left' : 'right'] = Math.random() * 9 + 'vw'; document.body.append(e);
+        e.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: `translateY(-110vh) rotate(${left ? 360 : -360}deg)` }], { duration: 6000 + Math.random() * 4000 }).onfinish = () => e.remove();
+      }, 600);
+    }
+  </script>
+</body>
+
+</html>
